@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name='viewport' content='initial-scale = 1, minimum-scale = 1, maximum-scale = 1'/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta http-equiv="x-ua-compatible" content="IE=10">
 <title>Compass Certification Tutorial | East Ascension High School</title>
+<link rel="stylesheet" href="assets/css/guide.css">
+<script src="assets/js/guide.js"></script>
 <style>
 #div_Slide a[role="link"]:focus-visible {
     background-color: transparent !important;
@@ -24,6 +26,7 @@ var initialized = false;
 
 function onBodyLoad()
 {
+	if (document.documentElement.classList.contains("reading-layout")) return;
 	if(typeof window.device === 'undefined')
 	{
 		document.addEventListener("deviceready", onDeviceReady, false);
@@ -111,10 +114,191 @@ function initializeCP()
 
  </head>
 <body onload="onBodyLoad()">
+<div id="reading-guide" class="guide">
+    <header class="guide-header">
+        <div class="guide-width">
+            <p>East Ascension High School</p>
+            <h1>Compass certification tutorial</h1>
+        </div>
+    </header>
+
+    <nav class="guide-navigation" aria-label="Tutorial navigation">
+        <div class="guide-width">
+            <label for="section-picker">Tutorial section</label>
+            <select id="section-picker">
+                <optgroup label="Exam walkthrough">
+                    <option value="step-1">Step 1 · Sign in</option>
+                    <option value="step-2">Step 2 · Exam Group ID</option>
+                    <option value="step-3">Step 3 · Choose your exam</option>
+                    <option value="step-4">Step 4 · Verify and unlock</option>
+                </optgroup>
+                <optgroup label="Resources">
+                    <option value="student-info">Student Info</option>
+                    <option value="teacher-info">Teacher Info</option>
+                    <option value="adobe-exams">Adobe Exams</option>
+                    <option value="download-compass">Download Compass</option>
+                    <option value="need-help">Need Help?</option>
+                </optgroup>
+            </select>
+        </div>
+    </nav>
+
+    <main class="guide-width guide-content">
+        <section id="step-1" aria-labelledby="sign-in-heading">
+            <h2 id="sign-in-heading" tabindex="-1">Sign in to Compass</h2>
+            <p>On your testing computer, double-click the Compass icon to open the app.</p>
+            <div class="app-icons">
+                <span><img src="assets/guide/compass-windows.png" width="80" height="76" loading="lazy" alt="Orange compass rose">Windows</span>
+                <span><img src="assets/guide/compass-macos.png" width="81" height="76" loading="lazy" alt="Compass inside a white computer mouse">macOS</span>
+            </div>
+            <p>Check that your school is listed as the testing center. The language menu is in the upper-right corner and defaults to English.</p>
+            <p>Enter your <strong>Certiport username or email and password</strong> in the sign-in fields above the Clever button. Select <strong>Login</strong>.</p>
+            <figure>
+                <a class="screenshot" href="assets/guide/sign-in.png" aria-label="Enlarge the Compass sign-in screen">
+                    <img src="assets/guide/sign-in.png" width="489" height="338" loading="lazy" alt="Compass sign-in screen with East Ascension High School above the username and password fields">
+                    <span class="image-caption"><span>Compass sign-in screen</span><span>Enlarge</span></span>
+                </a>
+            </figure>
+        </section>
+
+        <section id="step-2" aria-labelledby="group-heading">
+            <h2 id="group-heading" tabindex="-1">Enter your Exam Group ID</h2>
+            <p>Compass asks whether you have an Exam Group ID. If your proctor gave you an ID, select <strong>Yes</strong> under that question on the left. If you have no ID, leave it set to <strong>No</strong> and select <strong>Next</strong>.</p>
+            <figure>
+                <a class="screenshot" href="assets/guide/exam-group-choice.png" aria-label="Enlarge the Exam Group ID question">
+                    <img src="assets/guide/exam-group-choice.png" width="450" height="141" loading="lazy" alt="The Exam Group ID question is on the left. The voucher question is on the right.">
+                    <span class="image-caption"><span>Exam Group ID question</span><span>Enlarge</span></span>
+                </a>
+            </figure>
+            <p>After choosing <strong>Yes</strong>, type the ID in <strong>Enter exam group</strong>. Select <strong>Next</strong> in the lower-right corner.</p>
+            <figure>
+                <a class="screenshot" href="assets/guide/exam-group-id.png" aria-label="Enlarge the exam group entry field">
+                    <img src="assets/guide/exam-group-id.png" width="450" height="271" loading="lazy" alt="The Enter exam group field appears below the group dropdown after Yes is selected">
+                    <span class="image-caption"><span>Exam group entry field</span><span>Enlarge</span></span>
+                </a>
+            </figure>
+        </section>
+
+        <section id="step-3" aria-labelledby="exam-heading">
+            <h2 id="exam-heading" tabindex="-1">Choose your exam and version</h2>
+            <p>Search the exam list or scroll to your program. Match the exam version to the software installed on your testing computer, then select <strong>Launch Exam</strong> beside that version.</p>
+            <p>If your computer has Premiere Pro 2023, for example, choose the Premiere Pro 2023 exam.</p>
+            <figure>
+                <a class="screenshot" href="assets/guide/choose-exam.png" aria-label="Enlarge the Adobe exam selection screen">
+                    <img src="assets/guide/choose-exam.png" width="550" height="516" loading="lazy" alt="Select Your Exam lists Adobe programs and versions, each with a Launch Exam button">
+                    <span class="image-caption"><span>Adobe exam selection</span><span>Enlarge</span></span>
+                </a>
+            </figure>
+            <p>If your proctor already assigned an exam to your group, Compass takes you straight to <a href="#step-4">Step 4</a>.</p>
+        </section>
+
+        <section id="step-4" aria-labelledby="verify-heading">
+            <h2 id="verify-heading" tabindex="-1">Verify and unlock your exam</h2>
+            <p>On <strong>Verify &amp; Unlock Exam</strong>, check the spelling of your name and make sure the program and version match the exam you plan to take.</p>
+            <p>Raise your hand when you are ready. Your proctor enters their credentials and selects <strong>Unlock Exam</strong> so you can begin.</p>
+            <figure>
+                <a class="screenshot" href="assets/guide/verify-exam.png" aria-label="Enlarge the exam verification screen">
+                    <img src="assets/guide/verify-exam.png" width="550" height="465" loading="lazy" alt="The candidate name, exam details and test center appear above the proctor sign-in fields">
+                    <span class="image-caption"><span>Exam verification screen</span><span>Enlarge</span></span>
+                </a>
+            </figure>
+        </section>
+
+        <section id="student-info" aria-labelledby="student-heading">
+            <h2 id="student-heading" tabindex="-1">Student Info</h2>
+            <h3>Before test day</h3>
+            <ul>
+                <li>Create an account at <a href="https://app.certiport.com/portal/login" target="_blank" rel="noopener">Certiport.com</a> before test day with a personal email to access any earned certificates after graduation. Your teacher may ask you to use your student email instead, so ask if you are unsure.</li>
+                <li>Have the Exam Group ID your test proctor gives you.</li>
+                <li>Check which program and version you will be testing in.</li>
+            </ul>
+            <h3>During the exam</h3>
+            <ul>
+                <li>Tell your proctor immediately if your exam freezes or fails to load.</li>
+                <li>The exam is timed. Answer the questions you know first. Mark questions for review so you can find them again.</li>
+            </ul>
+        </section>
+
+        <section id="teacher-info" aria-labelledby="teacher-heading">
+            <h2 id="teacher-heading" tabindex="-1">Teacher Info</h2>
+            <h3>Prepare your testing computers</h3>
+            <ul>
+                <li>Create a <a href="https://app.certiport.com/portal/login" target="_blank" rel="noopener">Certiport account</a> before test day using your work or personal email.</li>
+                <li>Consider creating an Exam Group for each class or program. Groups make it easier to run reports and export results for your school and district.</li>
+                <li>Install Compass and the version of the program you have been teaching on every testing computer.</li>
+                <li>Check the testing center shown in Compass. If it lists a different school, uninstall and reinstall Compass, sign in and select your school from the testing centers associated with your account.</li>
+            </ul>
+            <h3>If an exam freezes</h3>
+            <p>If the screen freezes, the timer keeps counting down on a frozen screen, or a task takes too long to load, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Q</kbd> to pause and close the exam window.</p>
+            <p>Have the student reopen Compass and sign in again. Enter your proctor credentials so the student can resume. For help with another issue, open <a href="#need-help">Need Help?</a></p>
+        </section>
+
+        <section id="adobe-exams" aria-labelledby="adobe-heading">
+            <h2 id="adobe-heading" tabindex="-1">Adobe certification exams</h2>
+            <p><strong>Time limit</strong> &nbsp;50 minutes<br><strong>Passing score</strong> &nbsp;700 out of 1,000</p>
+            <p>The first part tests knowledge and theory. In the second part, the Adobe program opens automatically and you complete tasks in the app. Read the instructions at the beginning of each part.</p>
+            <h3>Programs</h3>
+            <p>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Dreamweaver, Animate, Adobe Express and Acrobat Pro.</p>
+            <h3>Advanced IBC combinations</h3>
+            <dl class="combinations">
+                <dt>Visual Design</dt><dd>Photoshop plus Illustrator or InDesign</dd>
+                <dt>Video Design</dt><dd>Premiere Pro plus Photoshop or After Effects</dd>
+                <dt>Web Design</dt><dd>Dreamweaver plus Photoshop or Animate</dd>
+                <dt>Marketing Design</dt><dd>Adobe Express plus Photoshop or Acrobat Pro</dd>
+            </dl>
+        </section>
+
+        <section id="download-compass" aria-labelledby="download-heading">
+            <h2 id="download-heading" tabindex="-1">Download Compass</h2>
+            <p>Install the desktop app on each Windows or Mac computer you plan to use for testing. Chromebooks cannot run this desktop installer.</p>
+            <ol>
+                <li>Sign in to your <a href="https://app.certiport.com/portal/login" target="_blank" rel="noopener">Certiport account</a>.</li>
+                <li>Use the role menu at the top to select <strong>Organization Administrator / Member</strong>.</li>
+                <li>Open <strong>Exam Delivery</strong> and select <strong>Compass</strong>. Download the installer for your operating system.</li>
+            </ol>
+            <figure>
+                <a class="screenshot" href="assets/guide/download-menu.png" aria-label="Enlarge the Certiport Exam Delivery menu">
+                    <img src="assets/guide/download-menu.png" width="417" height="214" loading="lazy" alt="The Compass option appears under Exam Delivery in the Certiport administrator menu">
+                    <span class="image-caption"><span>Certiport Exam Delivery menu</span><span>Enlarge</span></span>
+                </a>
+            </figure>
+            <h3>On Windows</h3>
+            <p>In File Explorer, open <strong>Downloads</strong>, double-click the installer and follow the prompts. Double-click the Compass icon on the desktop to open the app.</p>
+            <h3>On macOS</h3>
+            <p>In Finder, open <strong>Downloads</strong> and extract the ZIP file. Drag Compass to <strong>Applications</strong> or your desktop, then double-click it to open.</p>
+        </section>
+
+        <section id="need-help" aria-labelledby="help-heading">
+            <h2 id="help-heading" tabindex="-1">Certification exam support</h2>
+            <p class="contact-name"><strong>Rachel Lagrange</strong><br>East Ascension High School</p>
+            <address class="contact-links">
+                <a href="mailto:rachelnlagrange@gmail.com"><strong>Email</strong><span>rachelnlagrange@gmail.com</span></a>
+                <a href="tel:+14092372367"><strong>Call</strong><span>(409) 237-2367</span></a>
+                <a href="sms:+14092372367"><strong>Text</strong><span>(409) 237-2367</span></a>
+            </address>
+            <p>Teachers, please share your planned testing dates with Ms. Lagrange so she can be available for questions on test day.</p>
+        </section>
+    </main>
+
+    <dialog id="screenshot-viewer" aria-labelledby="viewer-title">
+        <div class="viewer-tools">
+            <h2 id="viewer-title"></h2>
+            <div class="viewer-actions">
+                <button type="button" id="image-size">Fit to screen</button>
+                <button type="button" id="close-image" autofocus>Close</button>
+            </div>
+        </div>
+        <div class="image-viewport" tabindex="0" aria-label="Enlarged image" role="region">
+            <img id="full-image" alt="">
+        </div>
+    </dialog>
+</div>
+
 		<div id='initialLoading'></div>
 <script>
 		(function()
 		{
+			if (document.documentElement.classList.contains("reading-layout")) return;
 			if(document.documentMode < 9)
 			{
 				document.body.innerHTML = "";
@@ -144,7 +328,7 @@ function initializeCP()
 							lCSSLoaded = true;
 							constructDIVs();
 						});
-						var lJSFiles = [  'assets/js/jquery-3.3.1.min.js','assets/js/CPM.js','assets/playbar/playbarScript.js' ];
+						var lJSFiles = [  'assets/js/jquery-3.3.1.min.js','assets/js/CPM.js' ];
 						cpXHRJSLoader.js(lJSFiles,function()
 						{
 							//console.log("js loaded");
@@ -167,6 +351,6 @@ function initializeCP()
 		})();
 		
 </script>
-<noscript style="text-align:center;font-size:24px;">Enable Javascript support in the browser.</noscript>
+
 </body>
 </html>
