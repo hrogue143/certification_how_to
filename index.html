@@ -1,210 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta http-equiv="x-ua-compatible" content="IE=10">
-<title>Compass Certification Tutorial | East Ascension High School</title>
-<link rel="stylesheet" href="assets/css/guide.css">
-<script src="assets/js/guide.js"></script>
-<style>
-#div_Slide a[role="link"]:focus-visible {
-    background-color: transparent !important;
-    opacity: 1 !important;
-    outline: 3px solid #145d89;
-    outline-offset: 2px;
-}
-</style>
-<style type="text/css">#initialLoading{background:url(assets/htmlimages/loader.gif) no-repeat center center;background-color:#ffffff;position:absolute;margin:auto;top:0;left:0;right:0;bottom:0;z-index:10010;}</style>
-
-
-<script>
-
-var deviceReady = false;
-var initCalled = false ;
-var initialized = false;
-
-function onBodyLoad()
-{
-	if (document.documentElement.classList.contains("reading-layout")) return;
-	if(typeof window.device === 'undefined')
-	{
-		document.addEventListener("deviceready", onDeviceReady, false);
-	}
-	else
-	{
-		onDeviceReady();
-	}
-}
-function isLivePreview()
-{
-	return  ( window.location.pathname.indexOf("\/livepreview") === 0 );
-}
-
-function onDeviceReady()
-{
-	deviceReady = true ;
-	if(initCalled === true)
-		initializeCP();
-}
-
-function isLivePreviewDirty()
-{
-	var reqUrl = window.location.protocol + "//" + window.location.host + "/livepreview/isLivePreviewDirty?folder=" + cp.previewFolder;
-	var request = new XMLHttpRequest();
-	request.open('GET', reqUrl);
-	request.responseType = 'text';
-	request.onload = function()
-	{
-  		var response = JSON.parse(request.response);
-		  if(response.isDirty == false)
-		  {
-			return;
-		  }
-  		window.location.href = window.location.protocol + "//" + window.location.host + "/livepreview/" + response.folder + "/index.html";
-	};
-	request.send();
-}
-
-function initializeCP()
-{
-	if(initialized)
-		return;
-	initCalled = true ;
-	if(cp.pg && deviceReady === false)
-		return;
-
-	function cpInit()
-	{
-		document.body.innerHTML = " <div class='cpMainContainer' id='cpDocument' style='left: 0px; top:0px;' >	<div id='main_container' style='top:0px;position:absolute;'>	<div id='projectBorder' style='top:0px;left:0px;position:absolute;display:block'></div>	<div class='shadow' id='project_container' style='left: 0px; top:0px;position:absolute;' >	<div id='project' class='cp-movie' style='width:1080px ;height:810px '>		<div id='project_main' class='cp-timeline cp-main'>			<div id='div_Slide' onclick='cp.handleClick(event)' style='top:0px; width:1080px ;height:810px ;position:absolute;-webkit-tap-highlight-color: rgba(0,0,0,0);'></div>			<canvas id='slide_transition_canvas'></canvas>		</div>		<div id='autoplayDiv' style='display:block;text-align:center;position:absolute;left:0px;top:0px;'>			<img id='autoplayImage' src='' style='position:absolute;display:block;vertical-align:middle;'/>			<div id='playImage' tabindex='9999' role='button' aria-label='play' onkeydown='cp.CPPlayButtonHandle(event)' onClick='cp.movie.play()' style='position:absolute;display:block;vertical-align:middle;'></div>		</div>		<div id='cc' style='left:0px; float:left;position:absolute;visibility:hidden;pointer-events:none;' onclick='cp.handleCCClick(event)'>			<div id='ccText' style='left:0px;float:left;position:absolute;width:100%;height:100%;'>			<p style='margin-left:8px;margin-right:8px;margin-top:2px;'>			</p>			</div>			<div id='ccClose' style='background-image:url(./assets/htmlimages/ccClose.png);right:0px; float:right;position:absolute;cursor:pointer;width:13px;height:11px;' onclick='cp.showHideCC()'>			</div>		</div>	</div>	<div id='toc' style='left:0px; float:left;position:absolute;-webkit-tap-highlight-color: rgba(0,0,0,0);'>	</div>	<div id='playbar' style='left:0px; float:left;position:absolute'>	</div>	<div id='gestureIcon' class='gestureIcon'>	</div>	<div id='gestureHint' class='gestureHintDiv'>		<div id='gImage' class='gesturesHint'></div>	</div>	<div id='pwdv' style='display:block;text-align:center;position:absolute;width:100%;height:100%;left:0px;top:0px'></div>	<div id='exdv' style='display:block;text-align:center;position:absolute;width:100%;height:100%;left:0px;top:0px'></div>	</div>	</div></div><div id='blockUserInteraction' class='blocker' style='width:100%;height:100%;'>	<table style='width:100%;height:100%;text-align:center;vertical-align:middle' id='loading' class='loadingBackground'>		<tr style='width:100%;height:100%;text-align:center;vertical-align:middle'>			<td style='width:100%;height:100%;text-align:center;vertical-align:middle'>				<image id='preloaderImage'></image>				<div id='loadingString' class='loadingString'>Loading...</div>			</td>		</tr>	</table></div> <div id='initialLoading'></div>";
-		cp.DoCPInit();
-		var lCpExit = window["DoCPExit"];
-		window["DoCPExit"] = function()
-		{
-			if(cp.UnloadActivties)
-				cp.UnloadActivties();
-			lCpExit();
-		};
-
-		if( window.CPYTAPINeeded )
-		{
-		  var tag = document.createElement('script');
-		  tag.src = "https://www.youtube.com/iframe_api";
-		  document.getElementsByTagName('head')[0].appendChild(tag);
-		}
-
-		if( window.CPVimeoAPINeeded )
-		{
-		  var tag = document.createElement('script');
-		  tag.src = "https://player.vimeo.com/api/player.js";
-		  document.getElementsByTagName('head')[0].appendChild(tag);
-		}		
-	}
-	
-	cpInit();
-	initialized = true;
-	if(isLivePreview() === true)
-	{	
-		cp.previewFolder = window.location.href.split("\/")[4];
-		setInterval(isLivePreviewDirty, 1000);
-	}
-}
-
-</script>
-
- </head>
-<body onload="onBodyLoad()">
-<div id="reading-guide" class="guide">
-    <header class="guide-header">
-        <div class="guide-width">
-            <p>East Ascension High School</p>
-            <h1>Compass certification tutorial</h1>
-        </div>
-    </header>
-
-    <nav class="guide-navigation" aria-label="Tutorial navigation">
-        <div class="guide-width">
-            <label for="section-picker">Tutorial section</label>
-            <select id="section-picker">
-                <optgroup label="Exam walkthrough">
-                    <option value="step-1">Step 1 · Sign in</option>
-                    <option value="step-2">Step 2 · Exam Group ID</option>
-                    <option value="step-3">Step 3 · Choose your exam</option>
-                    <option value="step-4">Step 4 · Verify and unlock</option>
-                </optgroup>
-                <optgroup label="Resources">
-                    <option value="student-info">Student Info</option>
-                    <option value="teacher-info">Teacher Info</option>
-                    <option value="adobe-exams">Adobe Exams</option>
-                    <option value="download-compass">Download Compass</option>
-                    <option value="need-help">Need Help?</option>
-                </optgroup>
-            </select>
-        </div>
-    </nav>
-
-    <main class="guide-width guide-content">
-        <section id="step-1" aria-labelledby="sign-in-heading">
-            <h2 id="sign-in-heading" tabindex="-1">Sign in to Compass</h2>
-            <p>On your testing computer, double-click the Compass icon to open the app.</p>
-            <div class="app-icons">
-                <span><img src="assets/guide/compass-windows.png" width="80" height="76" loading="lazy" alt="Orange compass rose">Windows</span>
-                <span><img src="assets/guide/compass-macos.png" width="81" height="76" loading="lazy" alt="Compass inside a white computer mouse">macOS</span>
-            </div>
-            <p>Check that your school is listed as the testing center. The language menu is in the upper-right corner and defaults to English.</p>
-            <p>Enter your <strong>Certiport username or email and password</strong> in the sign-in fields above the Clever button. Select <strong>Login</strong>.</p>
-            <figure>
-                <a class="screenshot" href="assets/guide/sign-in.png" aria-label="Enlarge the Compass sign-in screen">
-                    <img src="assets/guide/sign-in.png" width="489" height="338" loading="lazy" alt="Compass sign-in screen with East Ascension High School above the username and password fields">
-                    <span class="image-caption"><span>Compass sign-in screen</span><span>Enlarge</span></span>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compass Certification Tutorial | East Ascension High School</title>
+    <link rel="stylesheet" href="assets/css/guide.css?v=role-guides">
+    <script src="assets/js/guide.js?v=role-guides" defer></script>
+</head>
+<body>
+<div class="guide">
+    <div class="navigation-shell">
+        <header class="guide-header">
+            <div class="masthead">
+                <a class="guide-button home-link" href="#home" aria-label="Home" title="Home">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m2.5 10.8 9.5-8 9.5 8M5 9.2V21h5v-6.8h4V21h5V9.2"/>
+                    </svg>
                 </a>
-            </figure>
+                <div class="guide-title">
+                    <p>East Ascension High School</p>
+                    <h1>Compass certification tutorial</h1>
+                </div>
+                <button id="sections-toggle" class="guide-button sections-toggle" type="button"
+                    aria-expanded="false" aria-controls="section-menu" hidden>Sections</button>
+            </div>
+        </header>
+
+        <nav id="section-menu" class="section-menu" aria-labelledby="menu-heading" hidden>
+            <h2 id="menu-heading"></h2>
+            <a class="guide-button" href="#student-info">Student Info</a>
+            <a class="guide-button" href="#teacher-info">Teacher Info</a>
+            <a class="guide-button" href="#adobe-exams">Adobe Exams</a>
+            <a class="guide-button" href="#download-compass">Download Compass</a>
+            <div class="step-menu" role="group" aria-labelledby="steps-heading">
+                <h3 id="steps-heading"></h3>
+                <a class="guide-button" href="#step-1">Step 1</a>
+                <a class="guide-button" href="#step-2">Step 2</a>
+                <a class="guide-button" href="#step-3">Step 3</a>
+                <a class="guide-button" href="#step-4">Step 4</a>
+            </div>
+            <a class="guide-button help-link" href="#need-help">Need Help?</a>
+        </nav>
+    </div>
+
+    <main class="guide-content">
+        <section id="home" aria-labelledby="home-heading">
+            <h2 id="home-heading" tabindex="-1">Choose your guide</h2>
+            <div class="role-options">
+                <a class="guide-button role-choice" href="#student-info" aria-labelledby="student-choice" aria-describedby="student-description">
+                    <span class="role-title" id="student-choice">Student</span>
+                    <span class="role-description" id="student-description">Get ready for your exam and follow the four steps in Compass on test day.</span>
+                </a>
+                <a class="guide-button role-choice" href="#teacher-info" aria-labelledby="teacher-choice" aria-describedby="teacher-description">
+                    <span class="role-title" id="teacher-choice">Teacher</span>
+                    <span class="role-description" id="teacher-description">Set up your proctor account and testing computers, then guide students through their exams.</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="step-1" aria-labelledby="sign-in-heading">
+            <p class="step-number">Step 1 of 4</p>
+            <h2 id="sign-in-heading" tabindex="-1">Sign in to Compass</h2>
+            <div class="walkthrough-row">
+                <div class="directions">
+                    <p>On your testing computer, double-click the Compass icon to open the app.</p>
+                    <div class="app-icons">
+                        <span><img src="assets/guide/compass-windows.png" width="80" height="76" loading="lazy" alt="Orange compass rose">Windows</span>
+                        <span><img src="assets/guide/compass-macos.png" width="81" height="76" loading="lazy" alt="Compass inside a white computer mouse">macOS</span>
+                    </div>
+                    <p>Check that your school is listed as the testing center. The language menu is in the upper-right corner and defaults to English.</p>
+                    <p>Enter your <strong>Certiport username or email and password</strong> in the sign-in fields above the Clever button. Select <strong>Login</strong>. The Clever button will not sign you in for this exam.</p>
+                </div>
+                <figure>
+                    <a class="screenshot" href="assets/guide/sign-in.png" aria-label="Enlarge the Compass sign-in screen">
+                        <img src="assets/guide/sign-in.png" width="489" height="338" loading="lazy" alt="Compass sign-in screen with East Ascension High School above the username and password fields">
+                        <span class="image-caption"><span>Compass sign-in screen</span><span>Enlarge</span></span>
+                    </a>
+                </figure>
+            </div>
         </section>
 
         <section id="step-2" aria-labelledby="group-heading">
+            <p class="step-number">Step 2 of 4</p>
             <h2 id="group-heading" tabindex="-1">Enter your Exam Group ID</h2>
-            <p>Compass asks whether you have an Exam Group ID. If your proctor gave you an ID, select <strong>Yes</strong> under that question on the left. If you have no ID, leave it set to <strong>No</strong> and select <strong>Next</strong>.</p>
-            <figure>
-                <a class="screenshot" href="assets/guide/exam-group-choice.png" aria-label="Enlarge the Exam Group ID question">
-                    <img src="assets/guide/exam-group-choice.png" width="450" height="141" loading="lazy" alt="The Exam Group ID question is on the left. The voucher question is on the right.">
-                    <span class="image-caption"><span>Exam Group ID question</span><span>Enlarge</span></span>
-                </a>
-            </figure>
-            <p>After choosing <strong>Yes</strong>, type the ID in <strong>Enter exam group</strong>. Select <strong>Next</strong> in the lower-right corner.</p>
-            <figure>
-                <a class="screenshot" href="assets/guide/exam-group-id.png" aria-label="Enlarge the exam group entry field">
-                    <img src="assets/guide/exam-group-id.png" width="450" height="271" loading="lazy" alt="The Enter exam group field appears below the group dropdown after Yes is selected">
-                    <span class="image-caption"><span>Exam group entry field</span><span>Enlarge</span></span>
-                </a>
-            </figure>
+            <div class="walkthrough-row">
+                <div class="directions">
+                    <p>Compass asks whether you have an Exam Group ID. If your proctor gave you an ID, select <strong>Yes</strong> under that question on the left. If you have no ID, leave it set to <strong>No</strong> and select <strong>Next</strong>.</p>
+                </div>
+                <figure>
+                    <a class="screenshot" href="assets/guide/exam-group-choice.png" aria-label="Enlarge the Exam Group ID question">
+                        <img src="assets/guide/exam-group-choice.png" width="450" height="141" loading="lazy" alt="The Exam Group ID question is on the left. The voucher question is on the right.">
+                        <span class="image-caption"><span>Exam Group ID question</span><span>Enlarge</span></span>
+                    </a>
+                </figure>
+            </div>
+            <div class="walkthrough-row">
+                <div class="directions">
+                    <p>After choosing <strong>Yes</strong>, type the ID in <strong>Enter exam group</strong>. Select <strong>Next</strong> in the lower-right corner.</p>
+                </div>
+                <figure>
+                    <a class="screenshot" href="assets/guide/exam-group-id.png" aria-label="Enlarge the exam group entry field">
+                        <img src="assets/guide/exam-group-id.png" width="450" height="271" loading="lazy" alt="The Enter exam group field appears below the group dropdown after Yes is selected">
+                        <span class="image-caption"><span>Exam group entry field</span><span>Enlarge</span></span>
+                    </a>
+                </figure>
+            </div>
         </section>
 
         <section id="step-3" aria-labelledby="exam-heading">
+            <p class="step-number">Step 3 of 4</p>
             <h2 id="exam-heading" tabindex="-1">Choose your exam and version</h2>
-            <p>Search the exam list or scroll to your program. Match the exam version to the software installed on your testing computer, then select <strong>Launch Exam</strong> beside that version.</p>
-            <p>If your computer has Premiere Pro 2023, for example, choose the Premiere Pro 2023 exam.</p>
-            <figure>
-                <a class="screenshot" href="assets/guide/choose-exam.png" aria-label="Enlarge the Adobe exam selection screen">
-                    <img src="assets/guide/choose-exam.png" width="550" height="516" loading="lazy" alt="Select Your Exam lists Adobe programs and versions, each with a Launch Exam button">
-                    <span class="image-caption"><span>Adobe exam selection</span><span>Enlarge</span></span>
-                </a>
-            </figure>
-            <p>If your proctor already assigned an exam to your group, Compass takes you straight to <a href="#step-4">Step 4</a>.</p>
+            <div class="walkthrough-row">
+                <div class="directions">
+                    <p>Search the exam list or scroll to your program. Match the exam version to the software installed on your testing computer, then select <strong>Launch Exam</strong> beside that version.</p>
+                    <p>If your computer has Premiere Pro 2023, for example, choose the Premiere Pro 2023 exam.</p>
+                </div>
+                <figure>
+                    <a class="screenshot" href="assets/guide/choose-exam.png" aria-label="Enlarge the Adobe exam selection screen">
+                        <img src="assets/guide/choose-exam.png" width="550" height="516" loading="lazy" alt="Select Your Exam lists Adobe programs and versions, each with a Launch Exam button">
+                        <span class="image-caption"><span>Adobe exam selection</span><span>Enlarge</span></span>
+                    </a>
+                </figure>
+            </div>
+            <p>If your proctor already assigned an exam to your group, Compass takes you straight to <a href="#step-4" data-guide-link>Step 4</a>.</p>
         </section>
 
         <section id="step-4" aria-labelledby="verify-heading">
+            <p class="step-number">Step 4 of 4</p>
             <h2 id="verify-heading" tabindex="-1">Verify and unlock your exam</h2>
-            <p>On <strong>Verify &amp; Unlock Exam</strong>, check the spelling of your name and make sure the program and version match the exam you plan to take.</p>
-            <p>Raise your hand when you are ready. Your proctor enters their credentials and selects <strong>Unlock Exam</strong> so you can begin.</p>
-            <figure>
-                <a class="screenshot" href="assets/guide/verify-exam.png" aria-label="Enlarge the exam verification screen">
-                    <img src="assets/guide/verify-exam.png" width="550" height="465" loading="lazy" alt="The candidate name, exam details and test center appear above the proctor sign-in fields">
-                    <span class="image-caption"><span>Exam verification screen</span><span>Enlarge</span></span>
-                </a>
-            </figure>
+            <div class="walkthrough-row">
+                <div class="directions">
+                    <p>On <strong>Verify &amp; Unlock Exam</strong>, check the spelling of your name and make sure the program and version match the exam you plan to take.</p>
+                    <p>Raise your hand when you are ready. Your proctor enters their credentials and selects <strong>Unlock Exam</strong> so you can begin.</p>
+                </div>
+                <figure>
+                    <a class="screenshot" href="assets/guide/verify-exam.png" aria-label="Enlarge the exam verification screen">
+                        <img src="assets/guide/verify-exam.png" width="550" height="465" loading="lazy" alt="The candidate name, exam details and test center appear above the proctor sign-in fields">
+                        <span class="image-caption"><span>Exam verification screen</span><span>Enlarge</span></span>
+                    </a>
+                </figure>
+            </div>
         </section>
 
-        <section id="student-info" aria-labelledby="student-heading">
+        <section id="student-info" data-audience="student" aria-labelledby="student-heading">
             <h2 id="student-heading" tabindex="-1">Student Info</h2>
             <h3>Before test day</h3>
             <ul>
@@ -219,13 +157,17 @@ function initializeCP()
             </ul>
         </section>
 
-        <section id="teacher-info" aria-labelledby="teacher-heading">
+        <section id="teacher-info" data-audience="teacher" aria-labelledby="teacher-heading">
             <h2 id="teacher-heading" tabindex="-1">Teacher Info</h2>
+            <h3>Before test day</h3>
+            <ul>
+                <li>Create an account at <a href="https://www.certiport.com" target="_blank" rel="noopener">Certiport.com</a> (work or personal email) if you do not have one already.</li>
+                <li>Find and sign the <a href="https://www.certiport.com/Portal/Pages/RegisterProctor.aspx?Mode=0" target="_blank" rel="noopener">Proctor Agreement</a>, then give your account's email to your Lead Teacher or Admin to be added to the school's Certiport Testing Center prior to test day.</li>
+                <li>Consider creating an Exam Group for each class or program. Groups make it easier to run reports and export results for your school and district.</li>
+            </ul>
             <h3>Prepare your testing computers</h3>
             <ul>
-                <li>Create a <a href="https://app.certiport.com/portal/login" target="_blank" rel="noopener">Certiport account</a> before test day using your work or personal email.</li>
-                <li>Consider creating an Exam Group for each class or program. Groups make it easier to run reports and export results for your school and district.</li>
-                <li>Install Compass and the version of the program you have been teaching on every testing computer.</li>
+                <li><a href="#download-compass">Install Compass</a> and the version of the program you have been teaching on every testing computer.</li>
                 <li>Check the testing center shown in Compass. If it lists a different school, uninstall and reinstall Compass, sign in and select your school from the testing centers associated with your account.</li>
             </ul>
             <h3>If an exam freezes</h3>
@@ -248,7 +190,7 @@ function initializeCP()
             </dl>
         </section>
 
-        <section id="download-compass" aria-labelledby="download-heading">
+        <section id="download-compass" data-audience="teacher" aria-labelledby="download-heading">
             <h2 id="download-heading" tabindex="-1">Download Compass</h2>
             <p>Install the desktop app on each Windows or Mac computer you plan to use for testing. Chromebooks cannot run this desktop installer.</p>
             <ol>
@@ -268,7 +210,7 @@ function initializeCP()
             <p>In Finder, open <strong>Downloads</strong> and extract the ZIP file. Drag Compass to <strong>Applications</strong> or your desktop, then double-click it to open.</p>
         </section>
 
-        <section id="need-help" aria-labelledby="help-heading">
+        <section id="need-help" data-audience="teacher" aria-labelledby="help-heading">
             <h2 id="help-heading" tabindex="-1">Certification exam support</h2>
             <p class="contact-name"><strong>Rachel Lagrange</strong><br>East Ascension High School</p>
             <address class="contact-links">
@@ -293,64 +235,5 @@ function initializeCP()
         </div>
     </dialog>
 </div>
-
-		<div id='initialLoading'></div>
-<script>
-		(function()
-		{
-			if (document.documentElement.classList.contains("reading-layout")) return;
-			if(document.documentMode < 9)
-			{
-				document.body.innerHTML = "";
-				document.write("The content you are trying to view is not supported in the current Document Mode of Internet Explorer. Change the Document Mode to Internet Explorer 9 Standards and try to view the content again.<br>To change the Document Mode, press F12, click Document Mode: <current mode>, and then select Internet Explorer 9 Standards.");
-				return;
-			}
-			window.addEventListener("load",function() 
-			{
-				setTimeout(function() 
-				{					
-					var script = document.createElement('script');
-					script.type = 'text/javascript';
-					script.src = 'assets/js/CPXHRLoader.js';
-					script.defer = 'defer';
-					script.onload = function()
-					{
-						var lCSSLoaded = false;
-						var lJSLoaded = false;
-						function constructDIVs()
-						{
-							if(lCSSLoaded && lJSLoaded)
-							{
-								initializeCP();
-							}
-						}
-						cpXHRJSLoader.css('assets/css/CPLibraryAll.css',function() {
-							lCSSLoaded = true;
-							constructDIVs();
-						});
-						var lJSFiles = [  'assets/js/jquery-3.3.1.min.js','assets/js/CPM.js' ];
-						cpXHRJSLoader.js(lJSFiles,function()
-						{
-							//console.log("js loaded");
-
-							var imagesJSONFiles = [ 'dr/imgmd.json' ];
-							cpXHRJSLoader.loadImagesJSON(imagesJSONFiles,function(imageToJSONPathMap){
-								cp.imageToJSONPathMap = imageToJSONPathMap;
-								var imageJSONFiles = [ 'dr/img1.json' ];
-								if(window.location.protocol.substr(0,4) == "file")
-									cpXHRJSLoader.preloadURLs(imageJSONFiles, constructDIVs);
-								lJSLoaded = true;
-								if(window.location.protocol.substr(0,4) != "file" || !imageJSONFiles.length)
-									constructDIVs();
-							});
-						});
-					}
-					document.getElementsByTagName('head')[0].appendChild(script);
-				},1);
-			},false);
-		})();
-		
-</script>
-
 </body>
 </html>
