@@ -192,7 +192,8 @@ body { margin: 0; }
     text-decoration: none;
     background: #fff;
 }
-.screenshot > img { display: block; width: 100%; height: auto; }
+.screenshot > :is(img, svg) { display: block; width: 100%; height: auto; }
+.registration-reference { max-width: 50rem; }
 .image-caption {
     display: flex;
     justify-content: space-between;
@@ -211,6 +212,23 @@ body { margin: 0; }
 .combinations dd { margin: 0; }
 .guide kbd { font-size: .9em; }
 .contact-name { font-size: 1.1rem; }
+.contact-name strong { font-size: 1.375rem; line-height: 1.3; }
+.adobe-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.25rem), 1fr));
+}
+/* Crop in the white gutters so each set of three original badges can wrap intact. */
+.adobe-badges img {
+    display: block;
+    width: 100%;
+    max-width: 22.7rem;
+    height: auto;
+    aspect-ratio: 1090 / 393;
+    object-fit: cover;
+    object-position: .6% center;
+}
+.adobe-badges img:nth-child(2) { object-position: 50.6% center; }
+.adobe-badges img:nth-child(3) { object-position: right; }
 .contact-links { font-style: normal; margin: 1rem 0 1.4rem; }
 .contact-links a {
     display: grid;
@@ -263,8 +281,8 @@ body { margin: 0; }
     overscroll-behavior: contain;
     border-top: 1px solid #c4d3de;
 }
-.image-viewport img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.zoomed .image-viewport img { width: max(140%, var(--detail-width)); height: auto; max-width: none; }
+.image-viewport > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.zoomed .image-viewport > :is(img, svg) { width: max(140%, var(--detail-width)); height: auto; max-width: none; }
 @media (min-width: 64rem) {
     .walkthrough-row {
         display: grid;

@@ -108,7 +108,6 @@
         setMenuOpen(false);
     });
 
-    const image = document.getElementById("full-image");
     const imageSize = document.getElementById("image-size");
     const imageViewport = viewer.querySelector(".image-viewport");
 
@@ -117,6 +116,14 @@
         imageSize.textContent = zoomed ? "Fit to screen" : "Enlarge";
         imageViewport.scrollLeft = 0;
         imageViewport.scrollTop = 0;
+        const target = imageViewport.querySelector(".zoom-target");
+        if (zoomed && target) {
+            const field = target.getBoundingClientRect();
+            const viewport = imageViewport.getBoundingClientRect();
+            const inset = Math.max(12, (imageViewport.clientWidth - field.width) / 2);
+            imageViewport.scrollLeft = field.left - viewport.left - inset;
+            imageViewport.scrollTop = field.top - viewport.top - (imageViewport.clientHeight - field.height) / 2;
+        }
     }
     main.addEventListener("click", event => {
         const link = event.target.closest("a.screenshot");
@@ -124,12 +131,17 @@
             event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
 
         event.preventDefault();
-        const thumbnail = link.querySelector("img");
+        const thumbnail = link.querySelector("img, svg");
         document.getElementById("viewer-title").textContent = link.querySelector(".image-caption span").textContent;
-        image.src = link.href;
-        image.alt = thumbnail.alt;
-        const width = thumbnail.naturalWidth || Number(thumbnail.getAttribute("width"));
-        viewer.style.setProperty("--detail-width", Math.round(width * 1.6) + "px");
+        const detail = thumbnail.cloneNode(true);
+        let detailWidth = Number(thumbnail.getAttribute("width"));
+        if (detail instanceof HTMLImageElement) {
+            detail.removeAttribute("loading");
+            detail.src = link.href;
+            detailWidth = Math.round((thumbnail.naturalWidth || detailWidth) * 1.6);
+        }
+        imageViewport.replaceChildren(detail);
+        viewer.style.setProperty("--detail-width", detailWidth + "px");
         viewer.showModal();
         setZoom(true);
     });

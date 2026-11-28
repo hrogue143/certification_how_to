@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>IBC Testing in Compass</title>
-    <link rel="stylesheet" href="assets/css/guide.css?v=exam-groups">
-    <script src="assets/js/guide.js?v=exam-groups" defer></script>
+    <link rel="stylesheet" href="assets/css/guide.css?v=student-registration">
+    <script src="assets/js/guide.js?v=student-registration" defer></script>
 </head>
 <body>
 <div class="guide">
@@ -31,6 +31,7 @@
             <a class="guide-button" href="#student-info">Student Info</a>
             <a class="guide-button" href="#teacher-info">Teacher Info</a>
             <a class="guide-button" href="#adobe-exams">Adobe Exams</a>
+            <a class="guide-button" href="#add-exam-group">Add Exam Group</a>
             <a class="guide-button" href="#download-compass">Download Compass</a>
             <a class="guide-button" href="#create-exam-groups">Create Exam Groups</a>
             <div class="step-menu" role="group" aria-labelledby="steps-heading">
@@ -97,7 +98,7 @@
             </div>
             <div class="walkthrough-row">
                 <div class="directions">
-                    <p>After choosing <strong>Yes</strong>, type the ID in <strong>Enter exam group</strong>. Select <strong>Next</strong> in the lower-right corner.</p>
+                    <p>After choosing <strong>Yes</strong>, choose your registered class under <strong>Select Exam Group</strong> or type your proctor’s ID in <strong>Enter exam group</strong>. Select <strong>Next</strong> in the lower-right corner.</p>
                 </div>
                 <figure>
                     <a class="screenshot" href="assets/guide/exam-group-id.png" aria-label="Enlarge the exam group entry field">
@@ -148,7 +149,7 @@
             <h3>Before test day</h3>
             <ul>
                 <li>Create an account at <a href="https://app.certiport.com/portal/login" target="_blank" rel="noopener">Certiport.com</a> before test day with a personal email to access any earned certificates after graduation. Your teacher may ask you to use your student email instead, so ask if you are unsure.</li>
-                <li>Have the Exam Group ID your test proctor gives you.</li>
+                <li>If your test proctor gives you an Exam Group ID, <a href="#add-exam-group">add it to your Certiport account before test day</a>.</li>
                 <li>Check which program and version you will be testing in.</li>
             </ul>
             <h3>During the exam</h3>
@@ -156,6 +157,27 @@
                 <li>Tell your proctor immediately if your exam freezes or fails to load.</li>
                 <li>The exam is timed. Answer the questions you know first. Mark questions for review so you can find them again.</li>
             </ul>
+        </section>
+
+        <section id="add-exam-group" data-audience="student" aria-labelledby="add-group-heading">
+            <h2 id="add-group-heading" tabindex="-1">Add Exam Group</h2>
+            <p>Before test day, use the Exam Group ID your proctor gives you to register for your class.</p>
+            <ol>
+                <li>Sign in to <a href="https://app.certiport.com/portal/login" target="_blank" rel="noopener">your Certiport account</a>. If you have a choice of roles, select <strong>Test Candidate</strong>.</li>
+                <li>On <strong>My Certiport</strong>, scroll toward the bottom. Find the box labeled <strong>Exam Group ID</strong>, just below the <strong>Voucher or license code</strong> field.</li>
+                <li>Enter the ID your proctor gave you in the <strong>Exam Group ID</strong> box, then select <strong>Register Me</strong> on the right.</li>
+                <li>Look under <strong>Registered Exam Groups</strong>. When your class name and the matching ID appear together, you’re registered.</li>
+            </ol>
+            <figure>
+                <a class="screenshot registration-reference" href="assets/guide/certiport-add-exam-group.png" aria-label="Enlarge the highlighted Exam Group ID field">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1048" height="423" viewBox="0 0 1048 423" role="img" aria-label="A red outline marks the Exam Group ID label and empty box below the voucher field. Register Me is on the right, and Registered Exam Groups is below.">
+                        <image href="assets/guide/certiport-add-exam-group.png" width="1048" height="423"/>
+                        <rect class="zoom-target" x="132" y="301" width="403" height="39" rx="8" fill="none" stroke="#e00016" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                    </svg>
+                    <span class="image-caption"><span>Where to enter your Exam Group ID</span><span>Enlarge</span></span>
+                </a>
+            </figure>
+            <p>On test day, choose your registered class when Compass asks for your Exam Group. <a href="#step-2" data-guide-link>See Step 2 in Compass</a>.</p>
         </section>
 
         <section id="teacher-info" data-audience="teacher" aria-labelledby="teacher-heading">
@@ -236,8 +258,13 @@
         </section>
 
         <section id="need-help" data-audience="teacher" aria-labelledby="help-heading">
-            <h2 id="help-heading" tabindex="-1">Certification exam support</h2>
+            <h2 id="help-heading" tabindex="-1">Have questions? Need extra support?</h2>
             <p class="contact-name"><strong>Rachel Lagrange</strong><br>East Ascension High School</p>
+            <div class="adobe-badges" role="group" aria-label="Adobe badges earned by Rachel Lagrange">
+                <img src="assets/guide/rachel-adobe-badges.png" width="363" height="131" loading="lazy" alt="Adobe Creative Educator Level 2 and Adobe Certified Professional badges for Visual Design and Photoshop">
+                <img src="assets/guide/rachel-adobe-badges.png" width="363" height="131" loading="lazy" alt="Adobe Certified Professional badges for Illustrator, InDesign, and Video Design">
+                <img src="assets/guide/rachel-adobe-badges.png" width="363" height="131" loading="lazy" alt="Adobe Certified Professional badges for Premiere Pro, After Effects, and Animate">
+            </div>
             <address class="contact-links">
                 <a href="mailto:rachelnlagrange@gmail.com"><strong>Email</strong><span>rachelnlagrange@gmail.com</span></a>
                 <a href="tel:+14092372367"><strong>Call</strong><span>(409) 237-2367</span></a>
@@ -255,9 +282,7 @@
                 <button type="button" id="close-image" autofocus>Close</button>
             </div>
         </div>
-        <div class="image-viewport" tabindex="0" aria-label="Enlarged image" role="region">
-            <img id="full-image" alt="">
-        </div>
+        <div class="image-viewport" tabindex="0" aria-label="Enlarged image" role="region"></div>
     </dialog>
 </div>
 </body>
