@@ -7,6 +7,7 @@
     const home = document.querySelector(".home-link");
     const menu = document.getElementById("section-menu");
     const menuHeading = document.getElementById("menu-heading");
+    const updatedNote = document.querySelector(".guide-updated");
     const stepsHeading = document.getElementById("steps-heading");
     const toggle = document.getElementById("sections-toggle");
     const smallScreen = window.matchMedia("(max-width: 47.99rem)");
@@ -72,6 +73,7 @@
         }
 
         const heading = panel.querySelector("h2");
+        (audience ? menuHeading : heading).before(updatedNote);
         document.title = audience ? heading.textContent + " | " + guideTitle : guideTitle;
         if (moveFocus) {
             heading.focus({preventScroll: true});

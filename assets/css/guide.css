@@ -101,6 +101,12 @@ body { margin: 0; }
     stroke-linejoin: round;
 }
 .guide .sections-toggle { display: none; }
+.guide-updated {
+    display: block;
+    color: #435d70;
+    font-size: .875rem;
+    line-height: 1.4;
+}
 .section-menu {
     grid-column: 2;
     grid-row: 2;
@@ -156,6 +162,7 @@ body { margin: 0; }
 .guide-content li + li { margin-block-start: .75rem; }
 .guide-content li::marker { color: var(--ink-blue); font-weight: 700; }
 #home { width: min(100%, 54rem); margin: clamp(.75rem, 5vw, 4rem) auto; }
+#home .guide-updated { margin-bottom: .5rem; }
 #home h2 { margin-bottom: 1.5rem; }
 .role-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .guide .role-choice {
