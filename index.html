@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Compass Certification Tutorial | East Ascension High School</title>
-    <link rel="stylesheet" href="assets/css/guide.css?v=role-guides">
-    <script src="assets/js/guide.js?v=role-guides" defer></script>
+    <title>IBC Testing in Compass</title>
+    <link rel="stylesheet" href="assets/css/guide.css?v=exam-groups">
+    <script src="assets/js/guide.js?v=exam-groups" defer></script>
 </head>
 <body>
 <div class="guide">
@@ -18,8 +18,8 @@
                     </svg>
                 </a>
                 <div class="guide-title">
-                    <p>East Ascension High School</p>
-                    <h1>Compass certification tutorial</h1>
+                    <h1>IBC Testing in Compass</h1>
+                    <p>For the Compass desktop app, install the program being tested on the testing computer. Compass Cloud uses different steps.</p>
                 </div>
                 <button id="sections-toggle" class="guide-button sections-toggle" type="button"
                     aria-expanded="false" aria-controls="section-menu" hidden>Sections</button>
@@ -32,6 +32,7 @@
             <a class="guide-button" href="#teacher-info">Teacher Info</a>
             <a class="guide-button" href="#adobe-exams">Adobe Exams</a>
             <a class="guide-button" href="#download-compass">Download Compass</a>
+            <a class="guide-button" href="#create-exam-groups">Create Exam Groups</a>
             <div class="step-menu" role="group" aria-labelledby="steps-heading">
                 <h3 id="steps-heading"></h3>
                 <a class="guide-button" href="#step-1">Step 1</a>
@@ -163,7 +164,7 @@
             <ul>
                 <li>Create an account at <a href="https://www.certiport.com" target="_blank" rel="noopener">Certiport.com</a> (work or personal email) if you do not have one already.</li>
                 <li>Find and sign the <a href="https://www.certiport.com/Portal/Pages/RegisterProctor.aspx?Mode=0" target="_blank" rel="noopener">Proctor Agreement</a>, then give your account's email to your Lead Teacher or Admin to be added to the school's Certiport Testing Center prior to test day.</li>
-                <li>Consider creating an Exam Group for each class or program. Groups make it easier to run reports and export results for your school and district.</li>
+                <li>Consider <a href="#create-exam-groups">creating an Exam Group</a> for each class or program. Groups make it easier to run reports and export results for your school and district.</li>
             </ul>
             <h3>Prepare your testing computers</h3>
             <ul>
@@ -208,6 +209,30 @@
             <p>In File Explorer, open <strong>Downloads</strong>, double-click the installer and follow the prompts. Double-click the Compass icon on the desktop to open the app.</p>
             <h3>On macOS</h3>
             <p>In Finder, open <strong>Downloads</strong> and extract the ZIP file. Drag Compass to <strong>Applications</strong> or your desktop, then double-click it to open.</p>
+        </section>
+
+        <section id="create-exam-groups" data-audience="teacher" aria-labelledby="create-groups-heading">
+            <h2 id="create-groups-heading" tabindex="-1">Create Exam Groups</h2>
+            <p>Create a group for each class before test day. Each group gets its own ID, so you can give each class the right number and run score reports by class.</p>
+
+            <h3>Set up a class in Certiport</h3>
+            <ol>
+                <li><strong>Switch to your school role.</strong> Sign in to <a href="https://app.certiport.com/portal/login" target="_blank" rel="noopener">Certiport</a>. Open the role menu under your name and choose <strong>Organization Member</strong> or <strong>Organization Administrator</strong>. If you only see Test Candidate, check the account and testing center setup in <a href="#teacher-info">Teacher Info</a>.</li>
+                <li><strong>Start a group.</strong> Open the <strong>Exam Groups</strong> menu and select <strong>Exam Groups</strong>. Check the school in the <strong>Organization</strong> menu, then select <strong>Add Exam Group</strong> below the list.</li>
+                <li><strong>Name the class.</strong> Choose your name under <strong>Teacher</strong>. Under <strong>Name</strong>, enter the class and block, such as “Digital Graphics – Block 2.” You can add the program and version under <strong>Description</strong>, your room under <strong>Location</strong>, and the class size under <strong>Number of students</strong>. You can round up to allow for additional students.</li>
+                <li><strong>Set the group options.</strong> Leave <strong>Status</strong> on <strong>Active</strong>. Choose <strong>Yes</strong> for <strong>Can user print results?</strong> For a class testing only at your school, choose <strong>No</strong> for <strong>Allow open enrollment?</strong> Certiport fills in the Exam Group ID after you select Update.</li>
+                <li><strong>Choose whether to assign one exam.</strong> If everyone will take the same Adobe exam, under <strong>Assign Exam</strong> select <strong>Adobe Certified Professional</strong>. Choose the testing language and the exam that matches the software version on your testing computers. For an English-language exam, leave <strong>Language</strong> on <strong>English</strong>. If students will take different exams, leave <strong>Program</strong> and <strong>Exam</strong> set to <strong>Any</strong>.</li>
+                <li><strong>Set proctor and teacher access.</strong> For specific proctors, select <strong>Use proctor list</strong> and use <strong>Add Proctor</strong> to add each proctor by Certiport username. To allow any proctor associated with your school, select <strong>Use any associated proctor</strong>. Under <strong>Access Rights</strong>, confirm that your name is listed as <strong>Owner</strong>.</li>
+                <li><strong>Save the group and copy its ID.</strong> Select <strong>Update</strong>. On <strong>View Exam Group</strong>, copy the number beside <strong>Exam Group ID</strong> and save it with the class name. Select <strong>Done</strong> to return to the list. You can find the number again in the <strong>Exam Group ID#</strong> column. Repeat for each class.</li>
+            </ol>
+
+            <h3>Give students their Exam Group ID</h3>
+            <p>Share the matching ID with each class, for example in its Google Classroom. Have students create their Certiport accounts before test day so they can register in advance.</p>
+            <ol>
+                <li>Sign in to your own Certiport account as <strong>Test Candidate</strong>. On <strong>My Certiport</strong>, scroll to the <strong>Exam Group ID</strong> field near the bottom.</li>
+                <li>Enter the number your teacher gave you, then select <strong>Register Me</strong>. Check that your class name and ID appear under <strong>Registered Exam Groups</strong>.</li>
+            </ol>
+            <p>On test day, students select their registered group in Compass or enter the ID manually. <a href="#step-2" data-guide-link>See Step 2 in Compass</a>.</p>
         </section>
 
         <section id="need-help" data-audience="teacher" aria-labelledby="help-heading">

@@ -2,6 +2,7 @@
     "use strict";
 
     const main = document.querySelector(".guide-content");
+    const guideTitle = document.title;
     const panels = new Map(Array.from(main.querySelectorAll("section"), panel => [panel.id, panel]));
     const home = document.querySelector(".home-link");
     const menu = document.getElementById("section-menu");
@@ -71,7 +72,7 @@
         }
 
         const heading = panel.querySelector("h2");
-        document.title = (audience ? heading.textContent + " | " : "") + "Compass Certification Tutorial | East Ascension High School";
+        document.title = audience ? heading.textContent + " | " + guideTitle : guideTitle;
         if (moveFocus) {
             heading.focus({preventScroll: true});
             window.scrollTo(0, 0);
